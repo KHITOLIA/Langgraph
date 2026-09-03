@@ -12,7 +12,7 @@ In farm, AI help farmer know when to put seed, when rain come, how stop bug. In 
 But problem come also. First is many villager no have phone or internet. So AI not help them. Second, many people lose job because AI and machine do work. Poor people get more bad.
 
 One more big problem is privacy. AI need big big data. Who take care? India still make data rule. If no strong rule, AI do bad.
-
+    
 India must all people together – govern, school, company and normal people. We teach AI and make sure AI not bad. Also talk to other country and learn from them.
 
 If India use AI good way, we become strong, help poor and make better life. But if only rich use AI, and poor no get, then big bad thing happen.
@@ -22,6 +22,4 @@ So, in short, AI time in India have many hope and many danger. We must go right 
 }
 
 final_state = graph_workflow(initial_state = input_dict )
-for item in final_state.items():
-    
-        print(f"{item[0]} : {item[1]}")
+print(final_state)

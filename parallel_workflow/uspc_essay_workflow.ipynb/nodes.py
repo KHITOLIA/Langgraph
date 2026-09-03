@@ -21,14 +21,13 @@ def evaluate_thoughts(state:UPSCState):
     return {"clarity_feedback" : output.feedback, "individual_scores" : [output.score]}
 
 
-def final_evaluation(state : UPSCState):
-    prompt = f'''Based on the following feedback 
-    create a summarized feedback \n language Feedback {state["language_feedback"]} \n 
-    clarity of thoughts {state['clarity_feedback']} \n
-    analysis feedback {state['analysis_feedback']}'''
+def final_evaluation(state: UPSCState):
 
-    output = structure_model.invoke(prompt)
+    # summary feedback
+    prompt = f'Based on the following feedbacks create a summarized feedback \n language feedback - {state["language_feedback"]} \n depth of analysis feedback - {state["analysis_feedback"]} \n clarity of thought feedback - {state["clarity_feedback"]}'
+    overall_feedback = structure_model.invoke(prompt)
 
-    # avg calculation
+    # avg calculate
     avg_score = sum(state['individual_scores'])/len(state['individual_scores'])
-    return {"overall_feedback" : output.feedback, "avg_score" : avg_score}
+
+    return {'overall_feedback': overall_feedback, 'avg_score': avg_score}
